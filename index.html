@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container{
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input{
+            width: 80%;
+            padding: 10px;
+            margin: 15px;
+            font-size: 18px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #result{
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Grade Calculator</h1>
+
+    <input type="number" id="scoreInput"
+           placeholder="Enter score (0-100)">
+
+    <br>
+
+    <button id="calcBtn">Calculate Grade</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+document.getElementById("calcBtn").addEventListener("click", function(){
+
+    let score = document.getElementById("scoreInput").value;
+    score = Number(score);
+
+    let result = document.getElementById("result");
+
+    // Validation
+    if (score < 0 || score > 100 || isNaN(score)) {
+        result.innerHTML =
+            "Please enter a valid score between 0 and 100.";
+        result.style.color = "red";
+        return;
+    }
+
+    let grade;
+
+    if (score >= 70) {
+        grade = "A";
+    }
+    else if (score >= 60) {
+        grade = "B";
+    }
+    else if (score >= 50) {
+        grade = "C";
+    }
+    else if (score >= 40) {
+        grade = "D";
+    }
+    else {
+        grade = "F";
+    }
+
+    result.innerHTML =
+        "Entered Score: " + score +
+        "<br>Calculated Grade: " + grade;
+
+    result.style.color = "green";
+
+    // Clear input
+    document.getElementById("scoreInput").value = "";
+});
+</script>
+
+</body>
+</html>
